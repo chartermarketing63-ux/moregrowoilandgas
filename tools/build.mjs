@@ -58,25 +58,26 @@ function spiralSVG() {
 <svg viewBox="0 0 600 600">
   <defs>
     <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset=".4" stop-color="#d4b06a"/><stop offset=".65" stop-color="#8a6a34"/><stop offset="1" stop-color="#ecd9a2"/></linearGradient>
-    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8c96ad"/><stop offset="1" stop-color="#e6ebf5"/></linearGradient>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d0de"/><stop offset=".5" stop-color="#5d6880"/><stop offset="1" stop-color="#aeb7c9"/></linearGradient>
     <radialGradient id="gCore" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#0b5fd6" stop-opacity=".0"/><stop offset=".75" stop-color="#0b5fd6" stop-opacity=".22"/><stop offset="1" stop-color="#0b5fd6" stop-opacity="0"/></radialGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#050a1a" flood-opacity=".22"/></filter>
     <path id="tp" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/>
   </defs>
   <circle cx="300" cy="300" r="300" fill="url(#gCore)"/>
   <g class="spiral__rot spiral__rot--rev">
-    <circle cx="300" cy="300" r="291" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-    <path d="${ticks}" stroke="rgba(212,176,106,.55)" stroke-width="1.2"/>
-    <circle cx="300" cy="300" r="250" fill="rgba(10,19,48,.55)" stroke="url(#gGold)" stroke-width="1.2"/>
-    <text font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="3.2" fill="rgba(246,231,184,.8)"><textPath href="#tp">${label}${label}</textPath></text>
+    <circle cx="300" cy="300" r="291" fill="none" stroke="rgba(12,18,38,.12)" stroke-width="1"/>
+    <path d="${ticks}" stroke="rgba(0,74,173,.45)" stroke-width="1.2"/>
+    <circle cx="300" cy="300" r="250" fill="#ffffff" stroke="url(#gGold)" stroke-width="1.5" filter="url(#sh)"/>
+    <text font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="3.2" fill="#004aad"><textPath href="#tp">${label}${label}</textPath></text>
   </g>
   <g class="spiral__rot spiral__draw">
     <path d="${arch(150, 236, 15, 0)}" fill="none" stroke="#1c2752" stroke-width="3.2"/>
     <path d="${arch(152.5, 238.5, 15, 0)}" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
     <circle cx="300" cy="300" r="243" fill="none" stroke="url(#gSteel)" stroke-width="5"/>
     <circle cx="300" cy="300" r="140" fill="none" stroke="url(#gSteel)" stroke-width="10"/>
-    <circle cx="300" cy="300" r="133" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+    <circle cx="300" cy="300" r="133" fill="none" stroke="rgba(12,18,38,.25)" stroke-width="1"/>
   </g>
-  <circle cx="300" cy="300" r="128" fill="rgba(5,10,26,.4)"/>
+  <circle cx="300" cy="300" r="128" fill="#0a1330"/>
   <image href="/assets/img/mg-mark.png" x="252" y="246" width="96" height="108" opacity=".95"/>
 </svg></div>
 <div class="spec spec--a">Standard<b>ASME B16.20</b></div>
