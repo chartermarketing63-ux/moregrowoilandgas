@@ -1,0 +1,75 @@
+<!--{"title":"Products — Gaskets, O-Rings, Seal Rings, Flanges & Pipes | More Grow Oil & Gas","desc":"Browse 45+ products: spiral wound, RTJ, PTFE and graphite gaskets, Viton/EPDM/Nitrile O-rings, seal rings, gland packing, ANSI flanges and stainless, duplex and nickel alloy pipes. Build an enquiry list and get a quote.","scripts":["/assets/js/products.js"]}-->
+<section class="phero">
+  <div class="phero__bg"><img src="/assets/img/orings-dark.webp" alt="" width="1287" height="858"></div>
+  <div class="grid-lines"></div>
+  <div class="wrap phero__in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Products</span></nav>
+    <h1 class="display" data-reveal>The <span class="gold-text">catalogue.</span></h1>
+    <p class="lead" style="color:rgba(232,236,247,.78)" data-reveal>45+ sealing and piping products across six families. Tap any product for full specifications, then add it to your enquiry list for one consolidated quote.</p>
+  </div>
+</section>
+
+<div class="catbar">
+  <div class="wrap catbar__in">
+    <div class="tabs" role="tablist" aria-label="Product categories" id="tabs"></div>
+    <label class="search">
+      <span class="sr-only">Search products</span>
+      {{icon:search}}
+      <input type="search" id="q" placeholder="Search e.g. Viton, 316, RTJ…" autocomplete="off">
+    </label>
+  </div>
+</div>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="cat-intro">
+      <div style="display:grid;gap:12px">
+        <span class="eyebrow" id="catEyebrow">All products</span>
+        <h2 class="h2" id="catTitle">Everything we make</h2>
+        <p class="muted lead" id="catBlurb">Sealing and piping components made to ASME, API, ASTM and EN standards, or to your drawing.</p>
+      </div>
+      <span class="mono muted" id="catCount" aria-live="polite"></span>
+    </div>
+    <div class="pgrid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta" data-reveal="scale">
+      <div class="cta__bg"><img src="/assets/img/pipes-bundle.webp" alt="" width="1229" height="733" loading="lazy"></div>
+      <div class="cta__in">
+        <div style="display:grid;gap:22px">
+          <span class="eyebrow">Can't find it?</span>
+          <h2 class="h2">We make to drawing,<br><span class="gold-text">sample or spec.</span></h2>
+          <p class="lead" style="color:rgba(232,236,247,.78)">Non-standard size, special alloy or a part number from another supplier? Send it to us and we'll match it.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--gold" href="/contact#quote">Send your requirement {{icon:arrow}}</a>
+          <a class="btn btn--glass" href="https://wa.me/919693501177?text=Hello!%20I%20have%20a%20custom%20requirement." target="_blank" rel="noopener">{{icon:wa}} Share a photo on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="eyebrow" id="dCat">Product</span>
+    <button class="drawer__close" type="button" id="dClose" aria-label="Close details">{{icon:x}}</button>
+  </div>
+  <div class="drawer__body">
+    <div class="drawer__img"><img id="dImg" src="data:," alt=""></div>
+    <div class="drawer__content">
+      <h2 class="h2" id="dTitle"></h2>
+      <p class="muted" id="dDesc"></p>
+      <table class="spec-table"><tbody id="dSpecs"></tbody></table>
+      <p class="mono muted" style="font-size:12.5px">Other grades, sizes and standards are available on request. Every item ships with a manufacturer test certificate.</p>
+    </div>
+  </div>
+  <div class="drawer__foot">
+    <button class="btn btn--blue" type="button" id="dAdd">{{icon:plus}} Add to enquiry</button>
+    <a class="btn btn--line" id="dWa" href="#" target="_blank" rel="noopener">{{icon:wa}} Ask on WhatsApp</a>
+  </div>
+</aside>
