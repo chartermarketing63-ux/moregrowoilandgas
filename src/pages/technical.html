@@ -1,125 +1,69 @@
-<!--{"title":"Technical Data — BX Ring Dimensions, Gasket Tolerances & Material Temperature Chart | More Grow Oil & Gas","desc":"Engineering reference: API 6A Style BX ring gasket dimensions and material hardness, ASME B16.20 gasket tolerances, sealing material temperature ranges and a guide to gasket types.","scripts":["/assets/js/technical.js"]}-->
-<section class="phero">
-  <div class="phero__bg"><img src="/assets/img/flange-stack.webp" alt="" width="1225" height="817"></div>
-  <div class="grid-lines"></div>
-  <div class="wrap phero__in">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Technical data</span></nav>
-    <h1 class="display" data-reveal>Engineer's <span class="gold-text">reference.</span></h1>
-    <p class="lead" data-reveal>Dimensions, tolerances and material limits to help you specify the right seal, the first time.</p>
-  </div>
-</section>
+<!--{"section":"technical","title":"Technical Data | BX Ring Dimensions, RTJ Materials & Gasket Tolerances | More Grow Oil & Gas","desc":"Reference tables for API 6A BX ring dimensions, ring joint gasket materials and hardness, and ASME B16.20 gasket tolerances."}-->
+{{pagebar:Technical Data|Technical Data}}
 
-<section class="sec" style="padding-top:clamp(48px,6vw,80px)">
+<section class="sec">
   <div class="wrap">
-    <div class="ttabs tabs" role="tablist" aria-label="Technical sections">
-      <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="t-temp" id="tab-temp">Temperature chart</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="t-bx" id="tab-bx">BX ring dimensions</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="t-mat" id="tab-mat">RTJ materials</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="t-tol" id="tab-tol">Gasket tolerances</button>
-      <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="t-types" id="tab-types">Types of gasket</button>
+    <nav class="subnav" aria-label="On this page">
+      <a href="#gasket-spec">Gasket Specification</a>
+      <a href="#bx">BX Ring Dimensions</a>
+      <a href="#materials">RTJ Materials</a>
+      <a href="#types">Types of Gasket</a>
+    </nav>
+
+    <div class="tsec" id="gasket-spec">
+      <h2 class="h2">Gasket Specification &amp; Tolerances</h2>
+      <p>Spiral wound and metallic gaskets to ASME B16.20, and non-metallic gaskets to ASME B16.21.</p>
+      <div class="table-wrap"><table class="spec"><tbody>
+        <tr><th scope="row">Types</th><td>Spiral wound (ASME B16.20, EN 1514-2), Type R ring, metal jacketed, ring type joint, kammprofile, grooved (ASME B16.20); non-metallic and rubber (ASME B16.21)</td></tr>
+        <tr><th scope="row">Sizes</th><td>½" NB – 24" NB</td></tr>
+        <tr><th scope="row">Standards</th><td>ASME B16.20, ASME B16.21</td></tr>
+        <tr><th scope="row">Stainless steel</th><td>SS 304, SS 316, SS 347, SS 410</td></tr>
+        <tr><th scope="row">Other materials</th><td>Low carbon steel, carbon steel, 4–6% Cr ½% Mo, Alloy 20 (20Cb-3), Hastelloy B2, Hastelloy C276, Incoloy 800, Inconel 600, Inconel X750, Monel 400, Nickel 200, Titanium</td></tr>
+        <tr><th scope="row">Outside diameter</th><td>NPS ½ – 8: ±0.8 mm &nbsp;·&nbsp; NPS 10 – 24: +1.5 / −0.8 mm</td></tr>
+        <tr><th scope="row">Inside diameter</th><td>NPS ½ – 8: ±0.4 mm &nbsp;·&nbsp; NPS 10 – 24: ±0.8 mm</td></tr>
+        <tr><th scope="row">Thickness</th><td>±0.13 mm, measured across the metallic portion, not including the filler, which may protrude slightly beyond the metal</td></tr>
+        <tr><th scope="row">Test certificate</th><td>Manufacturer test certificate EN 10204 3.1 and 3.2, IBR test certificate</td></tr>
+      </tbody></table></div>
     </div>
 
-    <!-- Temperature -->
-    <div class="tpanel" id="t-temp" role="tabpanel" aria-labelledby="tab-temp">
-      <div class="sec-head sec-head--split" style="margin-bottom:32px">
-        <h2 class="h2">Service temperature by material.</h2>
-        <p class="muted">Approximate continuous service ranges in °C. Solid bars show values from our catalogue. Striped bars show typical industry reference values. Pressure, media and joint design all affect real limits, so please ask our engineers to confirm for your application.</p>
-      </div>
-      <div class="tchart" id="tchart"></div>
-    </div>
-
-    <!-- BX -->
-    <div class="tpanel" id="t-bx" role="tabpanel" aria-labelledby="tab-bx" hidden>
-      <div class="sec-head sec-head--split" style="margin-bottom:32px">
-        <h2 class="h2">API 6A Style BX ring dimensions.</h2>
-        <p class="muted">All BX pressure-energised gaskets made to API 6A have a pressure passage hole that equalises pressure between grooves. Dimensions are in inches. Pressure columns show the nominal flange size for each API rating (PSI).</p>
-      </div>
-      <div class="table-wrap"><table class="dtable" id="bxTable"></table></div>
+    <div class="tsec" id="bx">
+      <h2 class="h2">API 6A Style BX Ring Dimensions</h2>
+      <p>All BX pressure-energised gaskets made to API 6A have a pressure passage hole that equalises pressure between grooves. Dimensions are in inches. Pressure columns show the nominal flange size for each API rating.</p>
+      {{tech:bx}}
       <div class="legend">
-        <span><b>OD</b>Outside diameter of ring</span><span><b>H</b>Height of ring</span><span><b>A</b>Width of ring</span>
-        <span><b>ODT</b>Diameter of flat</span><span><b>C</b>Width of flat</span><span><b>D</b>Hole size</span>
-        <span><b>E</b>Depth of groove</span><span><b>G</b>OD of groove</span><span><b>N</b>Width of groove</span>
+        <span><b>OD</b> Outside diameter of ring</span><span><b>H</b> Height of ring</span><span><b>A</b> Width of ring</span>
+        <span><b>ODT</b> Diameter of flat</span><span><b>C</b> Width of flat</span><span><b>D</b> Hole size</span>
+        <span><b>E</b> Depth of groove</span><span><b>G</b> OD of groove</span><span><b>N</b> Width of groove</span>
       </div>
-      <div class="table-wrap" style="margin-top:28px;max-width:640px">
-        <table class="dtable">
-          <thead><tr><th>Tolerance</th><th>Value (in)</th></tr></thead>
-          <tbody>
-            <tr><td>A, width of ring</td><td>+0.008 / −0.000</td></tr>
-            <tr><td>H, height of ring</td><td>+0.008 / −0.000</td></tr>
-            <tr><td>OD, outside diameter</td><td>+0.000 / −0.006</td></tr>
-            <tr><td>D, hole size</td><td>±0.002</td></tr>
-            <tr><td>23° angle</td><td>±¼°</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="h3" style="margin:32px 0 14px">BX Ring Tolerances</h3>
+      <div class="table-wrap" style="max-width:560px"><table class="spec"><tbody>
+        <tr><th scope="row">A, width of ring</th><td>+0.008 / −0.000 in</td></tr>
+        <tr><th scope="row">H, height of ring</th><td>+0.008 / −0.000 in</td></tr>
+        <tr><th scope="row">OD, outside diameter</th><td>+0.000 / −0.006 in</td></tr>
+        <tr><th scope="row">D, hole size</th><td>±0.002 in</td></tr>
+        <tr><th scope="row">23° angle</th><td>±¼°</td></tr>
+      </tbody></table></div>
     </div>
 
-    <!-- Materials -->
-    <div class="tpanel" id="t-mat" role="tabpanel" aria-labelledby="tab-mat" hidden>
-      <div class="sec-head sec-head--split" style="margin-bottom:32px">
-        <h2 class="h2">Ring joint gasket materials &amp; hardness.</h2>
-        <p class="muted">The ring must always be softer than the flange groove. Choose a material with a maximum hardness below that of your flange, typically by at least 30 HB.</p>
-      </div>
-      <div class="table-wrap"><table class="dtable" id="matTable"></table></div>
+    <div class="tsec" id="materials">
+      <h2 class="h2">Ring Joint Gasket Materials &amp; Hardness</h2>
+      <p>The ring must always be softer than the flange groove. Choose a material with a maximum hardness below that of your flange, typically by at least 30 HB.</p>
+      {{tech:bxmat}}
     </div>
 
-    <!-- Tolerances -->
-    <div class="tpanel" id="t-tol" role="tabpanel" aria-labelledby="tab-tol" hidden>
-      <div class="sec-head sec-head--split" style="margin-bottom:32px">
-        <h2 class="h2">Gasket specification &amp; tolerances.</h2>
-        <p class="muted">Spiral wound and metallic gaskets to ASME B16.20, and non-metallic gaskets to ASME B16.21.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="dtable" style="white-space:normal">
-          <thead><tr><th style="width:240px">Parameter</th><th style="text-align:left">Specification</th></tr></thead>
-          <tbody>
-            <tr><td>Types</td><td style="text-align:left">Spiral wound (ASME B16.20, EN 1514-2), Type R ring, metal jacketed, ring type joint, kammprofile, grooved (ASME B16.20); non-metallic and rubber (ASME B16.21)</td></tr>
-            <tr><td>Sizes</td><td style="text-align:left">½" NB – 24" NB</td></tr>
-            <tr><td>Standards</td><td style="text-align:left">ASME B16.20, ASME B16.21</td></tr>
-            <tr><td>Stainless steel</td><td style="text-align:left">SS 304, SS 316, SS 347, SS 410</td></tr>
-            <tr><td>Other materials</td><td style="text-align:left">Low carbon steel, carbon steel, 4–6% Cr ½% Mo, Alloy 20 (20Cb-3), Hastelloy B2, Hastelloy C276, Incoloy 800, Inconel 600, Inconel X750, Monel 400, Nickel 200, Titanium</td></tr>
-            <tr><td>Outside diameter</td><td style="text-align:left"><b>NPS ½ – 8:</b> ±0.8 mm · <b>NPS 10 – 24:</b> +1.5 / −0.8 mm</td></tr>
-            <tr><td>Inside diameter</td><td style="text-align:left"><b>NPS ½ – 8:</b> ±0.4 mm · <b>NPS 10 – 24:</b> ±0.8 mm</td></tr>
-            <tr><td>Thickness</td><td style="text-align:left">±0.13 mm, measured across the metallic portion, not including the filler, which may protrude slightly beyond the metal</td></tr>
-            <tr><td>Test certificate</td><td style="text-align:left">Manufacturer test certificate EN 10204 3.1 and 3.2, IBR test certificate</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Types -->
-    <div class="tpanel" id="t-types" role="tabpanel" aria-labelledby="tab-types" hidden>
-      <div class="sec-head sec-head--split" style="margin-bottom:32px">
-        <h2 class="h2">A field guide to gasket types.</h2>
-        <p class="muted">The right gasket depends on flange type, pressure class, temperature and media. Here is how the main families compare.</p>
-      </div>
-      <div class="gtypes">
-        <article class="gtype"><span>SEMI-METALLIC</span><h3 class="h3">Spiral wound</h3><p>Alternating metal strip and soft filler (graphite or PTFE), with or without inner and outer rings. The workhorse for ASME B16.5 raised-face flanges in high-pressure, high-temperature and cyclic service.</p></article>
-        <article class="gtype"><span>METALLIC · API 6A</span><h3 class="h3">Ring type joint (RTJ)</h3><p>Solid metal rings in oval or octagonal (R), RX or pressure-energised BX profiles. They seat in grooved flanges for wellheads, valves and very high-pressure lines.</p></article>
-        <article class="gtype"><span>SEMI-METALLIC</span><h3 class="h3">Kammprofile</h3><p>A serrated stainless core faced with flexible graphite. Excellent sealing at low bolt loads, and well suited to heat exchangers and joints with temperature swings.</p></article>
-        <article class="gtype"><span>SEMI-METALLIC</span><h3 class="h3">Double jacketed</h3><p>A soft filler fully enclosed in a metal jacket. Common on heat exchangers, columns and large-diameter vessel flanges.</p></article>
-        <article class="gtype"><span>METALLIC</span><h3 class="h3">Flat &amp; corrugated metal</h3><p>Solid or corrugated metal rings for high temperature where the flange can provide high bolt loads. Corrugation lowers the seating stress needed.</p></article>
-        <article class="gtype"><span>SOFT</span><h3 class="h3">Non-asbestos sheet</h3><p>Compressed fibre, PTFE, rubber and graphite sheet gaskets for low-to-medium pressure utility, water, chemical and HVAC service. Cut to any shape.</p></article>
+    <div class="tsec" id="types">
+      <h2 class="h2">Types of Gasket</h2>
+      <p>The right gasket depends on flange type, pressure class, temperature and media. The main types are:</p>
+      <div class="grid grid--3">
+        <div class="feature"><h3 class="h3">Spiral Wound</h3><p>Alternating metal strip and soft filler (graphite or PTFE), with or without inner and outer rings. Widely used on ASME B16.5 raised-face flanges for high pressure and temperature.</p></div>
+        <div class="feature"><h3 class="h3">Ring Type Joint (RTJ)</h3><p>Solid metal rings in oval or octagonal (R), RX or pressure-energised BX profiles, for grooved flanges on wellheads, valves and high-pressure lines.</p></div>
+        <div class="feature"><h3 class="h3">Kammprofile</h3><p>A serrated metal core faced with flexible graphite. Good sealing at low bolt loads, suited to heat exchangers and joints with temperature changes.</p></div>
+        <div class="feature"><h3 class="h3">Double Jacketed</h3><p>A soft filler fully enclosed in a metal jacket. Common on heat exchangers, columns and large-diameter vessel flanges.</p></div>
+        <div class="feature"><h3 class="h3">Flat &amp; Corrugated Metal</h3><p>Solid or corrugated metal rings for high temperature where the flange can provide high bolt loads.</p></div>
+        <div class="feature"><h3 class="h3">Non-Asbestos Sheet</h3><p>Compressed fibre, PTFE, rubber and graphite sheet gaskets for low to medium pressure water, chemical and utility service. Cut to any shape.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="cta" data-reveal="scale">
-      <div class="cta__bg"><img src="/assets/img/hands-oring.webp" alt="" width="1300" height="867" loading="lazy"></div>
-      <div class="cta__in">
-        <div style="display:grid;gap:22px">
-          <span class="eyebrow">Not sure what to specify?</span>
-          <h2 class="h2">Tell us the service.<br><span class="gold-text">We'll pick the seal.</span></h2>
-          <p class="lead" style="color:rgba(232,236,247,.78)">Share temperature, pressure, media and flange details. Our engineers will recommend the material and type.</p>
-        </div>
-        <div class="cta__actions">
-          <a class="btn btn--gold" href="/contact#quote">Ask an engineer {{icon:arrow}}</a>
-          <a class="btn btn--glass" href="/products">Browse products</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{{cta}}

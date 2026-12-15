@@ -1,69 +1,44 @@
-<!--{"title":"Contact & Request a Quote | More Grow Oil & Gas","desc":"Request a quote for gaskets, O-rings, seal rings, flanges and pipes. Call +91 96935 01177, WhatsApp, or email sales@moregrowoilandgas.com. Office in Nalasopara East, Mumbai, Maharashtra.","scripts":["/assets/js/contact.js"]}-->
-<section class="phero">
-  <div class="phero__bg"><img src="/assets/img/cat-pipes.webp" alt="" width="1100" height="1100"></div>
-  <div class="grid-lines"></div>
-  <div class="wrap phero__in">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
-    <h1 class="display" data-reveal>Let's get you <span class="gold-text">a quote.</span></h1>
-    <p class="lead" data-reveal>Tell us what you need. Your enquiry opens in WhatsApp or your email app, ready to send, so it reaches a real engineer directly.</p>
-  </div>
-</section>
+<!--{"section":"contact","title":"Contact Us | More Grow Oil & Gas","desc":"Contact More Grow Oil & Gas for gaskets, O-rings, seal rings, flanges and pipes. Call +91 96935 01177, email sales@moregrowoilandgas.com or send an enquiry.","scripts":["/assets/js/contact.js"]}-->
+{{pagebar:Contact Us|Contact Us}}
 
-<section class="sec" id="quote" style="padding-top:clamp(48px,6vw,88px)">
-  <div class="wrap contact-grid">
-    <div style="display:grid;gap:28px">
-      <div style="display:grid;gap:14px">
-        <span class="eyebrow">Talk to us</span>
-        <h2 class="h2" style="font-size:clamp(32px,4vw,52px)">Real people. Fast answers.</h2>
-        <p class="muted">We work 7 days a week, every day except major holidays. For emergencies, call our hotline.</p>
+<section class="sec">
+  <div class="wrap contact">
+    <div>
+      <div class="title" style="margin-bottom:28px">
+        <span class="kicker">Get in Touch</span>
+        <h2 class="h2">We're Here to Help</h2>
+        <p>Call, email or send us your requirement. We are open 7 days a week.</p>
       </div>
-      <div class="ccards">
-        <a class="ccard" href="tel:+919693501177"><span class="ccard__ico">{{icon:phone}}</span><span><small>Hotline · Radhe Shah, Business Development</small><b>+91 96935 01177</b></span></a>
-        <a class="ccard" href="tel:+919167975893"><span class="ccard__ico">{{icon:phone}}</span><span><small>Sales · Arjun Shah, Sales Manager</small><b>+91 91679 75893</b></span></a>
-        <a class="ccard" href="https://wa.me/919693501177" target="_blank" rel="noopener"><span class="ccard__ico" style="background:#25d366;color:#fff">{{icon:wa}}</span><span><small>WhatsApp</small><b>Chat with us now</b></span></a>
-        <a class="ccard" href="mailto:sales@moregrowoilandgas.com"><span class="ccard__ico">{{icon:mail}}</span><span><small>Email</small><b>sales@moregrowoilandgas.com</b></span></a>
-        <div class="ccard"><span class="ccard__ico">{{icon:pin}}</span><span><small>Office</small><b style="font-weight:500;font-size:15.5px">Office No. 8, Avadhut Ramnagar Building, Alkapuri Road, Nalasopara East, Maharashtra 401209, India</b></span></div>
-        <div class="ccard"><span class="ccard__ico">{{icon:clock}}</span><span><small>Working hours</small><b>7 days a week · 24-hour enquiry desk</b></span></div>
+      <div class="cinfo">
+        <div class="cinfo__item"><span class="cinfo__ico">{{icon:phone}}</span><div><small>Radhe Shah, Business Development</small><a href="tel:+919693501177">+91 96935 01177</a></div></div>
+        <div class="cinfo__item"><span class="cinfo__ico">{{icon:phone}}</span><div><small>Arjun Shah, Sales Manager</small><a href="tel:+919167975893">+91 91679 75893</a></div></div>
+        <div class="cinfo__item"><span class="cinfo__ico">{{icon:mail}}</span><div><small>Email</small><a href="mailto:sales@moregrowoilandgas.com">sales@moregrowoilandgas.com</a></div></div>
+        <div class="cinfo__item"><span class="cinfo__ico">{{icon:pin}}</span><div><small>Office</small><address>Office No. 8, Avadhut Ramnagar Building, Alkapuri Road, Nalasopara East, Palghar, Maharashtra 401209, India</address></div></div>
+        <div class="cinfo__item"><span class="cinfo__ico">{{icon:clock}}</span><div><small>Working Hours</small><b>Open 7 days a week</b></div></div>
       </div>
     </div>
 
-    <form class="form" id="rfqForm" novalidate>
-      <div style="display:grid;gap:8px">
-        <span class="eyebrow">Request for quotation</span>
-        <h2 class="h3">Your enquiry</h2>
-      </div>
-      <div class="field">
-        <label>Products in your enquiry list</label>
-        <div class="rfq-list" id="rfqList"></div>
-      </div>
+    <form class="form" id="enquiryForm" novalidate data-wa="919693501177" data-email="sales@moregrowoilandgas.com">
+      <h2 class="h3" style="font-size:21px">Send an Enquiry</h2>
       <div class="form__row">
-        <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" autocomplete="name" required><span class="msg"></span></div>
+        <div class="field"><label for="f-name">Name <i>*</i></label><input id="f-name" name="name" autocomplete="name" required><span class="msg"></span></div>
         <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
       </div>
       <div class="form__row">
         <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
-        <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       </div>
-      <div class="form__row">
-        <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name" placeholder="India"></div>
-        <div class="field"><label for="f-type">I am a</label>
-          <select id="f-type" name="type"><option>Buyer / Procurement</option><option>EPC Contractor</option><option>Engineer / Consultant</option><option>Distributor / Trader</option><option>Other</option></select>
-        </div>
-      </div>
-      <div class="field"><label for="f-msg">Requirement details <i>*</i></label><textarea id="f-msg" name="message" required placeholder="Product, size, grade / material, standard, pressure class, quantity, delivery location…"></textarea><span class="msg"></span></div>
+      <div class="field"><label for="f-product">Product</label><input id="f-product" name="product" placeholder="e.g. Spiral Wound Gasket, 4&quot; CL 300"></div>
+      <div class="field"><label for="f-message">Your Requirement <i>*</i></label><textarea id="f-message" name="message" placeholder="Size, grade, quantity, standard…" required></textarea><span class="msg"></span></div>
       <div class="form__send">
-        <button class="btn btn--gold" type="submit" data-via="whatsapp">{{icon:wa}} Send via WhatsApp</button>
-        <button class="btn btn--blue" type="submit" data-via="email">{{icon:mail}} Send via Email</button>
+        <button class="btn btn--wa" type="submit" data-via="whatsapp">{{icon:wa}} Send on WhatsApp</button>
+        <button class="btn btn--primary" type="submit" data-via="email">{{icon:mail}} Send by Email</button>
       </div>
-      <p class="form__note">Your details are used only to respond to your enquiry. Nothing is stored on our servers. Your message is sent from your own WhatsApp or email app.</p>
+      <p class="form__ok" role="status">Your message is ready. Please press send in WhatsApp or your email app.</p>
+      <p class="form__note">Your enquiry opens in WhatsApp or your email app, ready to send.</p>
     </form>
   </div>
-</section>
-
-<section class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="map" data-reveal="fade">
-      <iframe title="More Grow Oil &amp; Gas office location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alkapuri+Road,+Nalasopara+East,+Maharashtra+401209&amp;output=embed"></iframe>
-    </div>
+    <div class="map"><iframe title="Office location map" src="https://www.google.com/maps?q=Alkapuri+Road,+Nalasopara+East,+Maharashtra+401209&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>

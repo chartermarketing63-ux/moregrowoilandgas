@@ -1,94 +1,53 @@
-/* Contact page: enquiry list + RFQ form (sends via WhatsApp or email) */
+/* Contact page: enquiry form. Sends via WhatsApp or email (no server needed). */
 (function () {
   'use strict';
-  const { products, contact } = window.MG;
-  const RFQ = window.MG_RFQ;
-  const $ = (s, c = document) => c.querySelector(s);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const listEl = $('#rfqList');
-  const form = $('#rfqForm');
+  const form = document.getElementById('enquiryForm');
+  if (!form) return;
+  const WA = form.dataset.wa, EMAIL = form.dataset.email;
+  const f = form.elements;
 
-  function renderList() {
-    const items = RFQ.read().map((x) => ({ ...x, p: products.find((p) => p.id === x.id) })).filter((x) => x.p);
-    if (!items.length) {
-      listEl.innerHTML = `<div class="rfq-empty">Your list is empty. <a href="/products" style="color:var(--blue);font-weight:600">Browse the catalogue</a> and tap <b>Enquire</b> to add products, or just describe your requirement below.</div>`;
-      return;
-    }
-    listEl.innerHTML = items
-      .map(
-        (x) => `<div class="rfq-item" data-id="${x.id}">
-          <img src="/assets/img/${x.p.image}.webp" alt="" width="56" height="56">
-          <div><b>${esc(x.p.name)}</b><input type="text" value="${esc(x.note || '')}" placeholder="Size, grade, qty…" aria-label="Details for ${esc(x.p.name)}" data-note></div>
-          <button type="button" aria-label="Remove ${esc(x.p.name)}" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-        </div>`
-      )
-      .join('');
+  // Prefill product from ?product=
+  const product = new URLSearchParams(location.search).get('product');
+  if (product) {
+    f.product.value = product.slice(0, 120);
+    if (!f.message.value) f.message.value = `I would like a quotation for ${product.slice(0, 120)}.\nSize / grade / quantity: `;
   }
-  listEl.addEventListener('click', (e) => {
-    const r = e.target.closest('[data-remove]');
-    if (r) RFQ.remove(r.closest('.rfq-item').dataset.id);
-  });
-  listEl.addEventListener('change', (e) => {
-    if (e.target.matches('[data-note]')) {
-      // write without re-render to keep focus
-      const id = e.target.closest('.rfq-item').dataset.id;
-      const list = RFQ.read().map((x) => (x.id === id ? { ...x, note: e.target.value } : x));
-      try { localStorage.setItem('mg_rfq_v1', JSON.stringify(list)); } catch (err) { /* ignore */ }
-    }
-  });
-  RFQ.on(renderList);
-  renderList();
 
-  // Validation
   const rules = {
     name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
-    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email.'),
-    message: (v, hasItems) => (v.trim().length >= 5 || hasItems ? '' : 'Please describe your requirement.'),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'),
+    message: (v) => (v.trim().length >= 5 ? '' : 'Please tell us your requirement.'),
   };
   function validate() {
-    const hasItems = RFQ.read().length > 0;
-    let firstBad = null;
+    let first = null;
     Object.keys(rules).forEach((k) => {
-      const el = form.elements[k], f = el.closest('.field'), m = rules[k](el.value, hasItems);
-      f.classList.toggle('err', !!m);
-      $('.msg', f).textContent = m;
+      const el = f[k], box = el.closest('.field'), m = rules[k](el.value);
+      box.classList.toggle('err', !!m);
+      box.querySelector('.msg').textContent = m;
       el.setAttribute('aria-invalid', String(!!m));
-      if (m && !firstBad) firstBad = el;
+      if (m && !first) first = el;
     });
-    if (firstBad) firstBad.focus();
-    return !firstBad;
+    if (first) first.focus();
+    return !first;
   }
   form.addEventListener('input', (e) => {
-    const f = e.target.closest('.field');
-    if (f && f.classList.contains('err')) { f.classList.remove('err'); $('.msg', f).textContent = ''; }
+    const box = e.target.closest('.field');
+    if (box && box.classList.contains('err')) { box.classList.remove('err'); box.querySelector('.msg').textContent = ''; }
   });
 
   function compose() {
-    const v = (k) => form.elements[k].value.trim();
-    // read notes straight from inputs so unsaved edits are included
-    const notes = {};
-    listEl.querySelectorAll('.rfq-item').forEach((row) => { notes[row.dataset.id] = $('[data-note]', row).value.trim(); });
-    const items = RFQ.read().map((x) => {
-      const p = products.find((pp) => pp.id === x.id);
-      const n = notes[x.id] != null ? notes[x.id] : x.note;
-      return p ? `• ${p.name}${n ? ' (' + n + ')' : ''}` : null;
-    }).filter(Boolean);
-    const lines = [
+    const v = (k) => f[k].value.trim();
+    return [
       'Hello More Grow Oil & Gas, I would like a quotation.',
       '',
       `Name: ${v('name')}`,
       v('company') ? `Company: ${v('company')}` : null,
       `Email: ${v('email')}`,
       v('phone') ? `Phone: ${v('phone')}` : null,
-      v('country') ? `Country: ${v('country')}` : null,
-      `Role: ${v('type')}`,
-      items.length ? '' : null,
-      items.length ? 'Products:' : null,
-      ...items,
-      v('message') ? '' : null,
-      v('message') ? `Requirement: ${v('message')}` : null,
-    ].filter((l) => l !== null && l !== false && l !== undefined);
-    return lines.join('\n');
+      v('product') ? `Product: ${v('product')}` : null,
+      '',
+      v('message'),
+    ].filter((l) => l !== null).join('\n');
   }
 
   let via = 'whatsapp';
@@ -98,11 +57,11 @@
     if (!validate()) return;
     const text = compose();
     if (via === 'email') {
-      const subj = `Quotation request — ${form.elements.company.value.trim() || form.elements.name.value.trim()}`;
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+      const subj = `Enquiry from ${f.company.value.trim() || f.name.value.trim()}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
     } else {
-      window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     }
-    window.MG_toast('Enquiry ready. Just press send in your app.');
+    form.querySelector('.form__ok').classList.add('show');
   });
 })();

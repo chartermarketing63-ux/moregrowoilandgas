@@ -1,19 +1,28 @@
-// Static site builder: composes src/pages/*.html with shared layout into public/.
+// Static site builder for More Grow Oil & Gas.
+// Composes src/pages/*.html with the shared layout, and generates the product
+// catalogue pages from public/assets/js/data.js. Output goes to public/.
 // Usage: node tools/build.mjs
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pub = join(root, 'public');
 const SITE = 'https://www.moregrowoilandgas.com';
 const V = Date.now().toString(36); // cache-bust
 
-// Load catalogue data for the mega menu
-const ctx = { window: {} };
-new Function('window', readFileSync(join(root, 'public/assets/js/data.js'), 'utf8'))(ctx.window);
-const { categories, products, contact } = ctx.window.MG;
+const ctx = {};
+new Function('window', readFileSync(join(pub, 'assets/js/data.js'), 'utf8'))(ctx);
+const { categories, products, bx, bxMaterials, contact } = ctx.MG;
 
-export const icons = {
+const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const img = (name) => `/assets/img/${name}.webp`;
+const inCat = (id) => products.filter((p) => p.cat === id);
+const catUrl = (c) => `/products/${c.id}`;
+const prodUrl = (p) => `/products/${p.cat}/${p.id}`;
+const waLink = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+
+const icons = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   arrowUR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
@@ -37,159 +46,99 @@ export const icons = {
   tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.5"/></svg>',
 };
 
-
-// Code-drawn spiral wound gasket (hero visual)
-function spiralSVG() {
-  const C = 300;
-  const arch = (r0, r1, turns, phase = 0, steps = 900) => {
-    let d = '';
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps, a = phase + t * turns * Math.PI * 2, r = r0 + (r1 - r0) * t;
-      d += (i ? 'L' : 'M') + (C + r * Math.cos(a)).toFixed(1) + " " + (C + r * Math.sin(a)).toFixed(1);
-    }
-    return d;
-  };
-  const ticks = Array.from({ length: 120 }, (_, i) => {
-    const a = (i / 120) * Math.PI * 2, r1 = 286, r2 = i % 10 === 0 ? 274 : 280;
-    return `M${(C + r1 * Math.cos(a)).toFixed(1)} ${(C + r1 * Math.sin(a)).toFixed(1)}L${(C + r2 * Math.cos(a)).toFixed(1)} ${(C + r2 * Math.sin(a)).toFixed(1)}`;
-  }).join('');
-  const label = 'MORE GROW OIL & GAS · SPIRAL WOUND · ASME B16.20 · SS316 / GRAPHITE · EN 10204 3.1 · ';
-  return `<div class="spiral" data-tilt aria-hidden="true"><div class="spiral__tilt">
-<svg viewBox="0 0 600 600">
-  <defs>
-    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset=".4" stop-color="#d4b06a"/><stop offset=".65" stop-color="#8a6a34"/><stop offset="1" stop-color="#ecd9a2"/></linearGradient>
-    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d0de"/><stop offset=".5" stop-color="#5d6880"/><stop offset="1" stop-color="#aeb7c9"/></linearGradient>
-    <radialGradient id="gCore" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#0b5fd6" stop-opacity=".0"/><stop offset=".75" stop-color="#0b5fd6" stop-opacity=".22"/><stop offset="1" stop-color="#0b5fd6" stop-opacity="0"/></radialGradient>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#050a1a" flood-opacity=".22"/></filter>
-    <path id="tp" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/>
-  </defs>
-  <circle cx="300" cy="300" r="300" fill="url(#gCore)"/>
-  <g class="spiral__rot spiral__rot--rev">
-    <circle cx="300" cy="300" r="291" fill="none" stroke="rgba(12,18,38,.12)" stroke-width="1"/>
-    <path d="${ticks}" stroke="rgba(0,74,173,.45)" stroke-width="1.2"/>
-    <circle cx="300" cy="300" r="250" fill="#ffffff" stroke="url(#gGold)" stroke-width="1.5" filter="url(#sh)"/>
-    <text font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="3.2" fill="#004aad"><textPath href="#tp">${label}${label}</textPath></text>
-  </g>
-  <g class="spiral__rot spiral__draw">
-    <path d="${arch(150, 236, 15, 0)}" fill="none" stroke="#1c2752" stroke-width="3.2"/>
-    <path d="${arch(152.5, 238.5, 15, 0)}" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
-    <circle cx="300" cy="300" r="243" fill="none" stroke="url(#gSteel)" stroke-width="5"/>
-    <circle cx="300" cy="300" r="140" fill="none" stroke="url(#gSteel)" stroke-width="10"/>
-    <circle cx="300" cy="300" r="133" fill="none" stroke="rgba(12,18,38,.25)" stroke-width="1"/>
-  </g>
-  <circle cx="300" cy="300" r="128" fill="#0a1330"/>
-  <image href="/assets/img/mg-mark.png" x="252" y="246" width="96" height="108" opacity=".95"/>
-</svg></div>
-<div class="spec spec--a">Standard<b>ASME B16.20</b></div>
-<div class="spec spec--b">Sizes<b>½" – 24" NB</b></div>
-<div class="spec spec--c">Certified<b>EN 10204 3.1 / 3.2</b></div>
-</div>`;
-}
-
-const NAV = [
-  ['index', '/', 'Home'],
-  ['products', '/products', 'Products'],
-  ['technical', '/technical', 'Technical'],
-  ['about', '/about', 'About'],
-  ['contact', '/contact', 'Contact'],
+const SOCIAL = [
+  ['li', 'LinkedIn', 'https://www.linkedin.com/in/more-grow-oil-and-gas-b95431293'],
+  ['ig', 'Instagram', 'https://www.instagram.com/moregrow_oilandgas'],
+  ['fb', 'Facebook', 'https://www.facebook.com/profile.php?id=100087414143360'],
 ];
 
-const count = (id) => products.filter((p) => p.cat === id).length;
-
-function header(page, solid) {
-  const mega = categories
-    .map(
-      (c) => `<a href="/products#${c.id}"><img src="/assets/img/${c.image}.webp" alt="" width="56" height="56" loading="lazy"><span><b>${c.name}</b><small>${c.short}</small></span></a>`
-    )
-    .join('');
-  const links = NAV.slice(1)
-    .map(([id, href, label]) => {
-      const cur = id === page ? ' aria-current="page"' : '';
-      if (id === 'products')
-        return `<div class="nav__drop"><button type="button" aria-expanded="false" aria-haspopup="true"${page === 'products' ? ' aria-current="page"' : ''}>Products ${icons.chev}</button><div class="mega" role="menu">${mega}<a class="mega__all" href="/products"><span>View full catalogue · ${products.length} products</span><span>→</span></a></div></div>`;
-      return `<a href="${href}"${cur}>${label}</a>`;
-    })
-    .join('');
+/* ---------------- Layout ---------------- */
+function header(section) {
+  const cur = (id) => (id === section ? ' aria-current="page"' : '');
+  const catLinks = categories.map((c) => `<a href="${catUrl(c)}">${c.name}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="header${solid ? ' is-solid' : ''}" id="header">
-  <div class="wrap header__in">
-    <a class="brand" href="/" aria-label="More Grow Oil &amp; Gas — home">
-      <img src="/assets/img/mg-mark.png" alt="" width="34" height="38">
-      <span class="brand__txt"><b>MORE GROW</b><small>OIL &amp; GAS</small></span>
-    </a>
-    <nav class="nav" aria-label="Primary">${links}</nav>
-    <div class="header__cta">
-      <a class="header__phone" href="tel:${contact.phone}">${icons.phone}${contact.phoneDisplay}</a>
-      <a class="btn btn--gold btn--sm" href="/contact#quote">Get a Quote <span class="badge" data-rfq-count></span></a>
-      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <div class="topbar__info">
+      <a href="tel:${contact.phone}">${icons.phone}${contact.phoneDisplay}</a>
+      <a class="topbar__mail" href="mailto:${contact.email}">${icons.mail}${contact.email}</a>
+      <span class="topbar__hours">${icons.clock}Open 7 days a week</span>
     </div>
+    <div class="topbar__social">${SOCIAL.map(([k, l, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${l}">${icons[k]}</a>`).join('')}</div>
+  </div>
+</div>
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a class="logo" href="/" aria-label="More Grow Oil &amp; Gas, home"><img src="/assets/img/logo.png" alt="More Grow Oil &amp; Gas" width="202" height="44"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"${cur('home')}>Home</a>
+      <a href="/about"${cur('about')}>About Us</a>
+      <div class="drop${section === 'products' ? ' is-current' : ''}">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Products ${icons.chev}</button>
+        <div class="drop__menu">${catLinks}<a href="/products"><b>All products</b></a></div>
+      </div>
+      <a href="/technical"${cur('technical')}>Technical Data</a>
+      <a href="/contact"${cur('contact')}>Contact Us</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="/contact">Get a Quote</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div class="mmenu" id="mmenu" aria-hidden="true">
-  <nav aria-label="Mobile">${NAV.map(([id, href, label], i) => `<a href="${href}"${id === page ? ' aria-current="page"' : ''}>${label}<small>0${i + 1}</small></a>`).join('')}</nav>
-  <div class="mmenu__foot">
-    <a class="btn btn--gold btn--block" href="/contact#quote">Request a Quote ${icons.arrow}</a>
-    <a class="btn btn--glass btn--block" href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener">${icons.wa} WhatsApp us</a>
-    <a class="mono" href="tel:${contact.phone}">${contact.phoneDisplay}</a>
-    <a class="mono" href="mailto:${contact.email}">${contact.email}</a>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="/">Home</a>
+  <a href="/about">About Us</a>
+  <a href="/products">Products</a>
+  <div class="sub">${catLinks}</div>
+  <a href="/technical">Technical Data</a>
+  <a href="/contact">Contact Us</a>
+  <div class="btns">
+    <a class="btn btn--primary" href="/contact">Get a Quote</a>
+    <a class="btn btn--wa" href="${waLink("Hello! I'd like to enquire about your products.")}" target="_blank" rel="noopener">${icons.wa} WhatsApp Us</a>
   </div>
-</div>`;
+</nav>`;
 }
 
 function footer() {
   return `<footer class="footer">
-  <div class="wrap">
-    <div class="footer__top">
-      <div class="footer__about">
-        <a class="brand" href="/" aria-label="More Grow Oil &amp; Gas — home"><img src="/assets/img/mg-mark.png" alt="" width="34" height="38"><span class="brand__txt"><b>MORE GROW</b><small>OIL &amp; GAS</small></span></a>
-        <p>Manufacturer, supplier and exporter of gaskets, O-rings, seal rings, gland packing, flanges and pipes — trusted by 647+ clients across 44 countries.</p>
-        <div class="social">
-          <a href="https://www.linkedin.com/in/more-grow-oil-and-gas-b95431293" target="_blank" rel="noopener" aria-label="LinkedIn">${icons.li}</a>
-          <a href="https://www.instagram.com/moregrow_oilandgas" target="_blank" rel="noopener" aria-label="Instagram">${icons.ig}</a>
-          <a href="https://www.facebook.com/profile.php?id=100087414143360" target="_blank" rel="noopener" aria-label="Facebook">${icons.fb}</a>
-          <a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icons.wa}</a>
-        </div>
-      </div>
-      <div>
-        <h4>Products</h4>
-        <ul>${categories.map((c) => `<li><a href="/products#${c.id}">${c.name}</a></li>`).join('')}</ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about">About us</a></li>
-          <li><a href="/about#facility">Facility &amp; process</a></li>
-          <li><a href="/about#quality">Quality policy</a></li>
-          <li><a href="/technical">Technical data</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Get in touch</h4>
-        <ul>
-          <li><a href="tel:${contact.phone}">${contact.phoneDisplay}</a></li>
-          <li><a href="tel:${contact.phone2}">${contact.phone2Display}</a></li>
-          <li><a href="mailto:${contact.email}">${contact.email}</a></li>
-          <li><address>Office No. 8, Avadhut Ramnagar Bldg,<br>Alkapuri Road, Nalasopara East,<br>Maharashtra 401209, India</address></li>
-        </ul>
-      </div>
+  <div class="wrap footer__top">
+    <div>
+      <a class="footer__brand" href="/"><img src="/assets/img/mg-mark.png" alt="" width="40" height="45"><span>MORE GROW<small>OIL &amp; GAS</small></span></a>
+      <p>Manufacturer, supplier and exporter of gaskets, O-rings, seal rings, gland packing, flanges and pipes, serving 647+ clients in 44 countries.</p>
+      <div class="social">${SOCIAL.map(([k, l, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${l}">${icons[k]}</a>`).join('')}<a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icons.wa}</a></div>
     </div>
-    <div class="footer__word" aria-hidden="true">MORE GROW</div>
-    <div class="footer__bot">
-      <span>© <span data-year>2026</span> More Grow Oil &amp; Gas. All rights reserved.</span>
-      <span>Open 7 days a week · Mumbai, India</span>
+    <div>
+      <h4>Products</h4>
+      <ul>${categories.map((c) => `<li><a href="${catUrl(c)}">${c.name}</a></li>`).join('')}</ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/about#quality">Quality Policy</a></li>
+        <li><a href="/about#facility">Our Facility</a></li>
+        <li><a href="/technical">Technical Data</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <ul>
+        <li><address>${esc(contact.address)}</address></li>
+        <li><a href="tel:${contact.phone}">${contact.phoneDisplay}</a></li>
+        <li><a href="tel:${contact.phone2}">${contact.phone2Display}</a></li>
+        <li><a href="mailto:${contact.email}">${contact.email}</a></li>
+      </ul>
     </div>
   </div>
+  <div class="wrap footer__bot">
+    <span>© <span data-year>2026</span> More Grow Oil &amp; Gas. All rights reserved.</span>
+    <span>Mumbai, Maharashtra, India</span>
+  </div>
 </footer>
-<div class="fab">
-  <a class="fab__btn fab__rfq" href="/contact#quote" aria-label="View enquiry list">${icons.list}<span class="badge" data-rfq-count>0</span></a>
-  <a class="fab__btn fab__wa" href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hello! I'm interested in your products.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icons.wa}</a>
-</div>
-<div class="toast" role="status" aria-live="polite">${icons.check}<span></span></div>`;
+<a class="wa-float" href="${waLink("Hello! I'd like to enquire about your products.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icons.wa}</a>`;
 }
 
 function head({ title, desc, path, image = '/assets/img/og.jpg' }) {
-  const url = SITE + path;
   const org = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -199,72 +148,220 @@ function head({ title, desc, path, image = '/assets/img/og.jpg' }) {
     email: contact.email,
     telephone: contact.phoneDisplay,
     address: { '@type': 'PostalAddress', streetAddress: 'Office No. 8, Avadhut Ramnagar Building, Alkapuri Road, Nalasopara East', addressLocality: 'Palghar', addressRegion: 'Maharashtra', postalCode: '401209', addressCountry: 'IN' },
-    sameAs: ['https://www.linkedin.com/in/more-grow-oil-and-gas-b95431293', 'https://www.instagram.com/moregrow_oilandgas', 'https://www.facebook.com/profile.php?id=100087414143360'],
+    sameAs: SOCIAL.map((s) => s[2]),
   };
   return `<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${title}</title>
-<meta name="description" content="${desc}">
-<link rel="canonical" href="${url}">
-<meta name="theme-color" content="#050a1a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE + path}">
+<meta name="theme-color" content="#004aad">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="More Grow Oil &amp; Gas">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${desc}">
-<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE + path}">
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css?v=${V}">
 <script type="application/ld+json">${JSON.stringify(org)}</script>`;
 }
 
-const scripts = (extra = []) =>
-  ['/assets/js/data.js', '/assets/js/main.js', ...extra].map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n');
+function page({ file, title, desc, path, section, body, scripts = [], bare = false }) {
+  const js = ['/assets/js/main.js', ...scripts].map((s) => `<script src="${s}?v=${V}" defer></script>`).join('\n');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${head({ title, desc, path })}
+</head>
+<body>
+${bare ? '' : header(section)}
+<main id="main">
+${body.trim()}
+</main>
+${bare ? '' : footer()}
+${js}
+</body>
+</html>
+`;
+  const out = join(pub, file);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  built.push(path);
+}
+const built = [];
 
-// Build
+/* ---------------- Reusable blocks ---------------- */
+export const pagebar = (title, crumbs) => `<section class="pagebar"><div class="wrap">
+  <h1 class="h1">${title}</h1>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([l, u]) => `<span>/</span>${u ? `<a href="${u}">${l}</a>` : `<span>${l}</span>`}`).join('')}</nav>
+</div></section>`;
+
+const ctaBand = (title = 'Looking for a reliable supplier?', text = 'Send us your requirement and our team will reply with a detailed quotation.') => `<section class="cta"><div class="wrap cta__in">
+  <div><h2>${title}</h2><p>${text}</p></div>
+  <div class="btns"><a class="btn btn--white" href="/contact">Request a Quote</a><a class="btn btn--ghost" href="tel:${contact.phone}">${icons.phone} ${contact.phoneDisplay}</a></div>
+</div></section>`;
+
+const catCard = (c) => `<a class="card" href="${catUrl(c)}">
+  <div class="card__img card__img--cover"><img src="${img(c.image)}" alt="${c.name}" width="400" height="300" loading="lazy"></div>
+  <div class="card__body"><h3 class="h3">${c.name}</h3><p>${esc(c.blurb)}</p><span class="more">View products ${icons.arrow}</span></div>
+</a>`;
+
+const prodCard = (p) => `<a class="card" href="${prodUrl(p)}">
+  <div class="card__img"><img src="${img(p.image)}" alt="${esc(p.name)}" width="300" height="225" loading="lazy"></div>
+  <div class="card__body"><h3 class="h3">${esc(p.name)}</h3><span class="more">View details ${icons.arrow}</span></div>
+</a>`;
+
+function sidebar(activeCat, activeProd) {
+  const cats = categories
+    .map((c) => `<a href="${catUrl(c)}"${c.id === activeCat && !activeProd ? ' aria-current="page"' : ''}>${c.name}<small>${inCat(c.id).length}</small></a>`)
+    .join('');
+  let list = '';
+  if (activeCat && activeProd) {
+    const c = categories.find((x) => x.id === activeCat);
+    list = `<div class="side__box"><h3>${c.name}</h3>${inCat(c.id).map((p) => `<a href="${prodUrl(p)}"${p.id === activeProd ? ' aria-current="page"' : ''}>${esc(p.name)}</a>`).join('')}</div>`;
+  }
+  return `<aside class="side">
+  ${list}
+  <div class="side__box"><h3>Product Categories</h3><a href="/products"${!activeCat ? ' aria-current="page"' : ''}>All Products<small>${products.length}</small></a>${cats}</div>
+  <div class="side__help"><h3>Need help choosing?</h3><p>Our team will help you select the right material and size.</p><a href="tel:${contact.phone}">${contact.phoneDisplay}</a><a href="mailto:${contact.email}">${contact.email}</a></div>
+</aside>`;
+}
+
+/* ---------------- Technical tables ---------------- */
+const tech = {
+  bx: () => `<div class="table-wrap"><table class="table--num">
+<thead><tr><th rowspan="2">Ring No.</th><th colspan="6">Nominal size by pressure rating (PSI)</th><th rowspan="2">OD</th><th rowspan="2">H</th><th rowspan="2">A</th><th rowspan="2">ODT</th><th rowspan="2">C</th><th rowspan="2">D</th><th rowspan="2">E</th><th rowspan="2">G</th><th rowspan="2">N</th><th rowspan="2">Wt (kg)</th></tr>
+<tr><th>2000</th><th>3000</th><th>5000</th><th>10000</th><th>15000</th><th>20000</th></tr></thead>
+<tbody>${bx.map(([r, s, ...d]) => `<tr><td>${r}</td>${s.map((v) => (v ? `<td>${v}</td>` : '<td class="e">–</td>')).join('')}${d.map((v, i) => (v === '' ? '<td class="e">–</td>' : `<td>${i < 9 ? Number(v).toFixed(3) : v}</td>`)).join('')}</tr>`).join('')}</tbody>
+</table></div>`,
+  bxmat: () => `<div class="table-wrap"><table class="table--num">
+<thead><tr><th>Material</th><th>Identification</th><th>UNS No.</th><th>Max. hardness (HB)</th><th>Max. hardness (HRB)</th></tr></thead>
+<tbody>${bxMaterials.map((r) => `<tr>${r.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+</table></div>`,
+};
+
+/* ---------------- Build ---------------- */
+for (const f of ['products.html', 'products']) rmSync(join(pub, f), { recursive: true, force: true });
+
+// 1. Hand-written pages
 const srcDir = join(root, 'src/pages');
 for (const f of readdirSync(srcDir).filter((f) => f.endsWith('.html'))) {
   let raw = readFileSync(join(srcDir, f), 'utf8');
   const m = raw.match(/^<!--(\{[\s\S]*?\})-->\s*/);
   if (!m) throw new Error('Missing front matter in ' + f);
   const meta = JSON.parse(m[1]);
-  raw = raw.slice(m[0].length).replace('{{spiral}}', spiralSVG).replace(/\{\{icon:(\w+)\}\}/g, (_, k) => {
-    if (!icons[k]) throw new Error('Unknown icon ' + k + ' in ' + f);
-    return icons[k];
-  });
+  raw = raw
+    .slice(m[0].length)
+    .replace(/\{\{icon:(\w+)\}\}/g, (_, k) => {
+      if (!icons[k]) throw new Error(`Unknown icon ${k} in ${f}`);
+      return icons[k];
+    })
+    .replace(/\{\{tech:(\w+)\}\}/g, (_, k) => tech[k]())
+    .replace('{{categories}}', categories.map(catCard).join(''))
+    .replace('{{cta}}', ctaBand())
+    .replace(/\{\{pagebar:([^|}]+)\|([^}]+)\}\}/g, (_, t, c) => pagebar(t, [[c]]));
   const name = f.replace('.html', '');
-  const path = name === 'index' ? '/' : '/' + name;
-  const bare = meta.bare; // 404 page: no header/footer
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-${head({ ...meta, path })}
-</head>
-<body data-page="${name}">
-${bare ? '' : header(name, meta.solid)}
-<main id="main">
-${raw.trim()}
-</main>
-${bare ? '' : footer()}
-${scripts(meta.scripts || [])}
-</body>
-</html>
-`;
-  writeFileSync(join(root, 'public', f), html);
-  console.log('built', f, (html.length / 1024).toFixed(1) + 'KB');
+  page({ ...meta, file: f, path: name === 'index' ? '/' : '/' + name, body: raw });
+}
+
+// 2. Products overview
+page({
+  file: 'products.html',
+  path: '/products',
+  section: 'products',
+  title: 'Products | Gaskets, O-Rings, Seal Rings, Flanges & Pipes | More Grow Oil & Gas',
+  desc: 'Browse our full range of gaskets, O-rings, seal rings, gland packing, flanges and pipes, manufactured to ASME, API and ASTM standards.',
+  body: `${pagebar('Our Products', [['Products']])}
+<section class="sec"><div class="wrap layout">
+  ${sidebar()}
+  <div>
+    ${categories
+      .map(
+        (c) => `<div class="cat-block">
+      <div class="cat-block__head"><div><h2 class="h2" style="font-size:26px">${c.name}</h2><p>${esc(c.blurb)}</p></div><a class="more" href="${catUrl(c)}">View all ${inCat(c.id).length} ${icons.arrow}</a></div>
+      <div class="grid grid--3">${inCat(c.id).slice(0, 3).map(prodCard).join('')}</div>
+    </div>`
+      )
+      .join('')}
+  </div>
+</div></section>
+${ctaBand()}`,
+});
+
+// 3. Category pages
+for (const c of categories) {
+  page({
+    file: `products/${c.id}.html`,
+    path: catUrl(c),
+    section: 'products',
+    title: `${c.name} Manufacturer & Supplier in India | More Grow Oil & Gas`,
+    desc: c.blurb,
+    body: `${pagebar(c.name, [['Products', '/products'], [c.name]])}
+<section class="sec"><div class="wrap layout">
+  ${sidebar(c.id)}
+  <div>
+    <p class="lead" style="margin-bottom:28px">${esc(c.blurb)}</p>
+    <div class="grid grid--3">${inCat(c.id).map(prodCard).join('')}</div>
+  </div>
+</div></section>
+${ctaBand()}`,
+  });
+}
+
+// 4. Product pages
+for (const p of products) {
+  const c = categories.find((x) => x.id === p.cat);
+  const related = inCat(c.id).filter((x) => x.id !== p.id).slice(0, 3);
+  const msg = `Hello! I'd like a quotation for ${p.name}.`;
+  page({
+    file: `products/${c.id}/${p.id}.html`,
+    path: prodUrl(p),
+    section: 'products',
+    title: `${p.name} | ${c.name} | More Grow Oil & Gas`,
+    desc: p.desc.slice(0, 155),
+    body: `${pagebar(esc(p.name), [['Products', '/products'], [c.name, catUrl(c)], [esc(p.name)]])}
+<section class="sec"><div class="wrap layout">
+  ${sidebar(c.id, p.id)}
+  <div>
+    <div class="pdetail">
+      <div class="pdetail__img"><img src="${img(p.image)}" alt="${esc(p.name)}" width="500" height="500"></div>
+      <div class="pdetail__info">
+        ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
+        <h2 class="h2" style="font-size:28px">${esc(p.name)}</h2>
+        <p class="muted">${esc(p.desc)}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="/contact?product=${encodeURIComponent(p.name)}">Send Enquiry</a>
+          <a class="btn btn--wa" href="${waLink(msg)}" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    ${p.specs && p.specs.length ? `<h3 class="h3" style="margin:40px 0 16px">Specifications</h3>
+    <div class="table-wrap"><table class="spec"><tbody>${p.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${related.length ? `<h3 class="h3" style="margin:48px 0 16px">Related Products</h3><div class="grid grid--3">${related.map(prodCard).join('')}</div>` : ''}
+  </div>
+</div></section>
+${ctaBand()}`,
+  });
+}
+
+// Sanity check: every referenced image exists
+for (const n of [...categories.map((c) => c.image), ...products.map((p) => p.image)]) {
+  if (!existsSync(join(pub, img(n)))) throw new Error('Missing image ' + n);
 }
 
 // sitemap + robots
-const pages = readdirSync(srcDir).filter((f) => f.endsWith('.html') && f !== '404.html');
 writeFileSync(
-  join(root, 'public/sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((f) => `  <url><loc>${SITE}${f === 'index.html' ? '/' : '/' + f.replace('.html', '')}</loc></url>`)
+  join(pub, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${built
+    .filter((p) => p !== '/404')
+    .map((p) => `  <url><loc>${SITE}${p}</loc></url>`)
     .join('\n')}\n</urlset>\n`
 );
-writeFileSync(join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(pub, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built ${built.length} pages.`);
