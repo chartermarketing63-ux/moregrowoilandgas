@@ -40,7 +40,7 @@
   });
 
 
-  // Home slider: auto-advance, dots, arrows, swipe, pause on hover
+  // Home slider: changes every 5 seconds; dots, arrows and swipe also work
   const slider = $('.slider');
   if (slider) {
     const slides = $$('.slide', slider), dots = $$('.slider__dots button', slider);
@@ -61,9 +61,6 @@
     dots.forEach((d, k) => d.addEventListener('click', () => { go(k); start(); }));
     $('.slider__arrow--prev', slider).addEventListener('click', () => { go(i - 1); start(); });
     $('.slider__arrow--next', slider).addEventListener('click', () => { go(i + 1); start(); });
-    slider.addEventListener('mouseenter', stop);
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('focusin', stop);
     let x0 = null;
     slider.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
     slider.addEventListener('touchend', (e) => {
