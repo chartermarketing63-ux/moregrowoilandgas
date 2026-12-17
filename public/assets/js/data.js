@@ -13,6 +13,10 @@
   const ORING_COMMON =
     'Also known as packing or toric joints, our O-rings are built for industrial use under stringent conditions and work in both static and dynamic applications.';
 
+  const FASTENER_GRADES =
+    'ASTM A193 B7 / B7M / B8 / B8M / B16, ASTM A320 L7, SS 304 / 316, Duplex, Inconel, Monel, Hastelloy, high tensile 8.8 / 10.9 / 12.9';
+  const FASTENER_FINISH = 'Plain, black oxide, zinc plated, hot dip galvanised, PTFE / Xylan coated';
+
   const categories = [
     {
       id: 'gaskets',
@@ -61,6 +65,14 @@
       blurb:
         'Seamless, ERW and welded pipe & tube from 15 NB to 1200 NB, in every schedule from 5S to XXS.',
       image: 'cat-pipes',
+    },
+    {
+      id: 'fasteners',
+      name: 'Nut Bolts & Fasteners',
+      short: 'Hex bolts, stud bolts, nuts, washers',
+      blurb:
+        'Hex bolts, stud bolts, heavy hex nuts and washers in stainless, alloy and high-tensile steel, from M6 to M100 and ¼" to 4". Allen bolts, U-bolts, foundation bolts and threaded rods also available.',
+      image: 'cat-fasteners',
     },
   ];
 
@@ -420,6 +432,20 @@
     { id: 'tantalum-pipe', cat: 'pipes', name: 'Tantalum Pipes', image: 'p-tantalum', tag: 'NACE MR0175',
       desc: 'Tantalum for the most corrosive chemical service, with dimensional accuracy, high strength, durability, corrosion resistance and an excellent finish.',
       specs: [['Range', '15 NB up to 1500 NB · 150 – 2500 LBS · NACE MR 01-75 available'], ['Standards', 'ASTM, ASME, API, AISI, BS, ANSI, DIN, JIS, MSS SP, NACE']] },
+  
+    /* ───────────── NUT BOLTS & FASTENERS ───────────── */
+    { id: 'hex-bolt', cat: 'fasteners', name: 'Hex Head Bolts', image: 'b-hex-bolt', tag: 'ASME B18.2.1',
+      desc: 'Hexagon head bolts, fully or partially threaded, for flanged joints, structures and equipment. Supplied with matching nuts and washers in stainless, alloy and high-tensile steel.',
+      specs: [['Standards', 'ASME B18.2.1, DIN 931 / 933, ISO 4014 / 4017, IS 1364'], ['Sizes', 'M6 – M64 · ¼" – 2½"'], ['Materials', FASTENER_GRADES], ['Finish', FASTENER_FINISH]] },
+    { id: 'stud-bolt', cat: 'fasteners', name: 'Stud Bolts', image: 'b-stud-bolt', tag: 'ASTM A193 B7',
+      desc: 'Fully threaded stud bolts with two heavy hex nuts, the standard fastener for pressure flanges in oil & gas, refinery and power plant piping.',
+      specs: [['Standards', 'ASME B16.5 / B18.31.2, ASTM A193, ASTM A320'], ['Sizes', 'M10 – M100 · ⅜" – 4", any length'], ['Grades', 'B7, B7M, B8, B8M, B16, L7, L7M'], ['Nuts', 'ASTM A194 2H, 2HM, 4, 7, 8, 8M'], ['Finish', FASTENER_FINISH]] },
+    { id: 'heavy-hex-nut', cat: 'fasteners', name: 'Hex & Heavy Hex Nuts', image: 'b-hex-nut', tag: 'ASTM A194',
+      desc: 'Hex and heavy hex nuts for bolts and stud bolts, in carbon, alloy and stainless steel, matched to the bolt grade for pressure and temperature service.',
+      specs: [['Standards', 'ASME B18.2.2, DIN 934, ISO 4032, ASTM A194'], ['Sizes', 'M6 – M100 · ¼" – 4"'], ['Grades', '2H, 2HM, 4, 7, 8, 8M · SS 304, 316 · Duplex · Inconel'], ['Finish', FASTENER_FINISH]] },
+    { id: 'washers', cat: 'fasteners', name: 'Plain & Spring Washers', image: 'b-washer', tag: 'DIN 125',
+      desc: 'Flat, spring and lock washers to spread load and prevent loosening, supplied to match bolts and stud bolts.',
+      specs: [['Standards', 'DIN 125, DIN 127, ASME B18.21.1, IS 2016'], ['Sizes', 'M6 – M100'], ['Materials', 'Carbon steel, SS 304, SS 316, alloy steel, F436 hardened']] },
   ];
 
   /* Temperature chart (°C). src: 'catalogue' = from More Grow catalogue, 'typical' = general industry reference */

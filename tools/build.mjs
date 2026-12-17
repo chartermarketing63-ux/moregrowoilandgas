@@ -103,7 +103,7 @@ function footer() {
   <div class="wrap footer__top">
     <div>
       <a class="footer__brand" href="/"><img src="/assets/img/mg-mark.png" alt="" width="40" height="45"><span>MORE GROW<small>OIL &amp; GAS</small></span></a>
-      <p>Manufacturer, supplier and exporter of gaskets, O-rings, seal rings, gland packing, flanges and pipes, serving 647+ clients in 44 countries.</p>
+      <p>Manufacturer, supplier and exporter of gaskets, O-rings, seal rings, gland packing, nut bolts, flanges and pipes, serving 647+ clients in 44 countries.</p>
       <div class="social">${SOCIAL.map(([k, l, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${l}">${icons[k]}</a>`).join('')}<a href="https://wa.me/${contact.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${icons.wa}</a></div>
     </div>
     <div>
@@ -275,8 +275,8 @@ page({
   file: 'products.html',
   path: '/products',
   section: 'products',
-  title: 'Products | Gaskets, O-Rings, Seal Rings, Flanges & Pipes | More Grow Oil & Gas',
-  desc: 'Browse our full range of gaskets, O-rings, seal rings, gland packing, flanges and pipes, manufactured to ASME, API and ASTM standards.',
+  title: 'Products | Gaskets, O-Rings, Nut Bolts, Flanges & Pipes | More Grow Oil & Gas',
+  desc: 'Browse our full range of gaskets, O-rings, seal rings, gland packing, nut bolts, flanges and pipes, manufactured to ASME, API and ASTM standards.',
   body: `${pagebar('Our Products', [['Products']])}
 <section class="sec"><div class="wrap layout">
   ${sidebar()}
