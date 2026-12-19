@@ -350,8 +350,7 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
 .slider__track, .slide { position: absolute; inset: 0; }
 .slide { opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0.9s; }
 .slide.is-active { opacity: 1; visibility: visible; }
-.slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 6s linear; }
-.slide.is-active > img { transform: scale(1); }
+.slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 22, 52, 0.88) 0%, rgba(6, 22, 52, 0.6) 45%, rgba(6, 22, 52, 0.1) 100%); }
 .slide__in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
 .slide__in > * { max-width: 620px; }
